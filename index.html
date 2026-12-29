@@ -8,6 +8,14 @@
     name="description"
     content="SOMTF Technology Private Limited delivers software development, embedded systems &amp; firmware engineering, managed IT services (MSP), technical support, legacy modernization, IT staffing, and localization services."
   >
+  <link rel="canonical" href="https://www.somtftechnology.com/">
+  <meta property="og:title" content="SOMTF Technology Private Limited | Software Engineering &amp; IT Services">
+  <meta
+    property="og:description"
+    content="End-to-end software development, embedded systems &amp; firmware engineering, managed IT services (MSP), technical support, and enterprise IT services."
+  >
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.somtftechnology.com/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -74,7 +82,7 @@
 
           <div class="hero-actions">
             <a href="#services" class="btn btn-primary btn-lg">Explore Our Services</a>
-            <a href="mailto:contact@somtftechnology.com" class="btn btn-outline-light btn-lg">
+            <a href="mailto:contact@somtftechnology.com?subject=Inquiry%20-%20SOMTF%20Technology" class="btn btn-outline-light btn-lg">
               Email Our Team
             </a>
           </div>
@@ -111,10 +119,10 @@
                 <span class="arch-arrow" aria-hidden="true">&rarr;</span>
               </a>
 
-              <a href="#other-services" class="arch-node">
+              <a href="#it-services" class="arch-node">
                 <span class="arch-node-code">C</span>
                 <span class="arch-node-body">
-                  <strong>Other IT Services</strong>
+                  <strong>IT Services</strong>
                   <small>Staffing, Integration &amp; Modernization</small>
                 </span>
                 <span class="arch-arrow" aria-hidden="true">&rarr;</span>
@@ -144,7 +152,7 @@
             <h2>Operate &amp; Support</h2>
             <p>Responsive helpdesk assistance, managed IT services, and continuous remote monitoring.</p>
           </a>
-          <a href="#other-services" class="pillar-item">
+          <a href="#it-services" class="pillar-item">
             <span class="pillar-index">Division C</span>
             <h2>Scale &amp; Modernize</h2>
             <p>IT staffing, system integration, legacy modernization, training, and global software localization.</p>
@@ -287,11 +295,11 @@
         </div>
 
         <!-- Category C -->
-        <div id="other-services" class="service-group">
+        <div id="it-services" class="service-group">
           <div class="group-header">
             <span class="group-badge">C</span>
             <div>
-              <h3>Other IT Services</h3>
+              <h3>IT Services</h3>
               <p>Specialized staffing, integration, modernization, training, and localization capabilities.</p>
             </div>
           </div>
@@ -308,7 +316,7 @@
               </div>
               <h4>IT staffing/outsourcing (BPO / KPO / DTP)</h4>
               <p>
-                Flexible technology staffing and managed outsourcing across Business Process
+                Flexible technology staffing, managed by outsourcing, across Business Process
                 Outsourcing (BPO), Knowledge Process Outsourcing (KPO), and Desktop Publishing (DTP).
               </p>
             </article>
@@ -468,8 +476,8 @@
             <summary>How can we request a proposal or discuss a project requirement?</summary>
             <p>
               Send your requirements to
-              <a href="mailto:contact@somtftechnology.com">contact@somtftechnology.com</a>
-              or use the inquiry form below. Please include the service category and a brief
+              <a href="mailto:contact@somtftechnology.com?subject=Project%20Inquiry%20-%20SOMTF%20Technology">contact@somtftechnology.com</a>
+              or use the <a href="#contact">inquiry form below</a>. Please include the service category and a brief
               summary of your timeline or goals.
             </p>
           </details>
@@ -490,13 +498,40 @@
             </p>
 
             <div class="contact-detail-box">
-              <span class="detail-label">Official Email</span>
-              <a href="mailto:contact@somtftechnology.com" class="detail-email">
-                contact@somtftechnology.com
+              <div class="contact-detail-head">
+                <span class="detail-label">Official Email</span>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  id="copy-email-btn"
+                  data-email="contact@somtftechnology.com"
+                  aria-label="Copy contact@somtftechnology.com"
+                >
+                  Copy
+                </button>
+              </div>
+              <a
+                href="mailto:contact@somtftechnology.com?subject=Inquiry%20-%20SOMTF%20Technology"
+                class="detail-email-link"
+              >
+                <span class="detail-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </span>
+                <span class="detail-email">contact@somtftechnology.com</span>
               </a>
+              <p class="detail-hint">Click the email address to open your mail app directly.</p>
             </div>
 
             <div class="contact-meta">
+              <div>
+                <span class="detail-label">Website</span>
+                <p>
+                  <a href="https://www.somtftechnology.com" class="meta-link">www.somtftechnology.com</a>
+                </p>
+              </div>
               <div>
                 <span class="detail-label">Company</span>
                 <p>SOMTF Technology Private Limited</p>
@@ -509,52 +544,99 @@
           </div>
 
           <form
+            id="contact-form"
             class="contact-form"
             action="mailto:contact@somtftechnology.com"
             method="post"
             enctype="text/plain"
           >
-            <div class="form-row">
-              <label for="name">Full Name</label>
-              <input id="name" name="Name" type="text" placeholder="Your name" required>
+            <div class="form-header">
+              <h3>Send Us a Message</h3>
+              <p>
+                Fill in the form below to compose a pre-filled email to
+                <a href="mailto:contact@somtftechnology.com?subject=Inquiry%20-%20SOMTF%20Technology">contact@somtftechnology.com</a>.
+              </p>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-row">
+                <label for="name">Full Name <span class="req" aria-hidden="true">*</span></label>
+                <input id="name" name="Name" type="text" autocomplete="name" placeholder="Jane Doe" required>
+              </div>
+
+              <div class="form-row">
+                <label for="email">Work Email <span class="req" aria-hidden="true">*</span></label>
+                <input id="email" name="Email" type="email" autocomplete="email" placeholder="you@company.com" required>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-row">
+                <label for="company">Company <span class="opt">(optional)</span></label>
+                <input id="company" name="Company" type="text" autocomplete="organization" placeholder="Your organization">
+              </div>
+
+              <div class="form-row">
+                <label for="phone">Phone <span class="opt">(optional)</span></label>
+                <input id="phone" name="Phone" type="tel" autocomplete="tel" placeholder="+91 XXXXX XXXXX">
+              </div>
             </div>
 
             <div class="form-row">
-              <label for="email">Work Email</label>
-              <input id="email" name="Email" type="email" placeholder="you@company.com" required>
+              <label for="service">Service Category <span class="req" aria-hidden="true">*</span></label>
+              <div class="select-wrap">
+                <select id="service" name="Service" required>
+                  <option value="" disabled selected>Select a service...</option>
+                  <optgroup label="A. Software Development &amp; Engineering">
+                    <option value="Software Development & Engineering">Software Development &amp; Engineering</option>
+                    <option value="Embedded systems/firmware development">Embedded systems/firmware development</option>
+                  </optgroup>
+                  <optgroup label="B. Maintenance &amp; Support">
+                    <option value="Maintenance & Support">Maintenance &amp; Support</option>
+                    <option value="Technical support/helpdesk services">Technical support/helpdesk services</option>
+                    <option value="Managed IT services (MSP)">Managed IT services (MSP)</option>
+                    <option value="Remote monitoring and management">Remote monitoring and management</option>
+                  </optgroup>
+                  <optgroup label="C. IT Services">
+                    <option value="IT staffing/outsourcing (BPO / KPO / DTP)">IT staffing/outsourcing (BPO / KPO / DTP)</option>
+                    <option value="System integration services">System integration services</option>
+                    <option value="Legacy system modernization">Legacy system modernization</option>
+                    <option value="IT training and certification">IT training and certification</option>
+                    <option value="Localization/software translation services">Localization/software translation services</option>
+                  </optgroup>
+                </select>
+              </div>
             </div>
 
             <div class="form-row">
-              <label for="service">Service Category</label>
-              <select id="service" name="Service">
-                <option value="Software Development & Engineering">A. Software Development &amp; Engineering</option>
-                <option value="Embedded systems/firmware development">A. Embedded systems/firmware development</option>
-                <option value="Maintenance & Support">B. Maintenance &amp; Support</option>
-                <option value="Technical support/helpdesk services">B. Technical support/helpdesk services</option>
-                <option value="Managed IT services (MSP)">B. Managed IT services (MSP)</option>
-                <option value="Remote monitoring and management">B. Remote monitoring and management</option>
-                <option value="IT staffing/outsourcing (BPO / KPO / DTP)">C. IT staffing/outsourcing (BPO / KPO / DTP)</option>
-                <option value="System integration services">C. System integration services</option>
-                <option value="Legacy system modernization">C. Legacy system modernization</option>
-                <option value="IT training and certification">C. IT training and certification</option>
-                <option value="Localization/software translation services">C. Localization/software translation services</option>
-              </select>
-            </div>
-
-            <div class="form-row">
-              <label for="message">Project Details</label>
+              <label for="message">Project Details <span class="req" aria-hidden="true">*</span></label>
               <textarea
                 id="message"
                 name="Message"
                 rows="4"
-                placeholder="Tell us briefly about your project or support requirement..."
+                placeholder="Share a brief summary of your requirement, scope, or timeline..."
                 required
               ></textarea>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-block">Send Inquiry via Email</button>
+            <button type="submit" class="btn btn-primary btn-block btn-send">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+              Send Message
+            </button>
+
+            <div id="form-status" class="form-status" role="status" aria-live="polite" hidden>
+              <p>
+                Your email draft has been prepared. If your mail app did not open automatically,
+                <a id="mailto-fallback" href="mailto:contact@somtftechnology.com">click here to send it to contact@somtftechnology.com</a>.
+              </p>
+            </div>
+
             <p class="form-note">
-              Opens your default email client addressed to contact@somtftechnology.com.
+              Sends via your default mail app to
+              <a href="mailto:contact@somtftechnology.com?subject=Inquiry%20-%20SOMTF%20Technology">contact@somtftechnology.com</a>.
             </p>
           </form>
         </div>
@@ -576,7 +658,7 @@
           <ul>
             <li><a href="#software">Software &amp; Embedded</a></li>
             <li><a href="#maintenance">Maintenance &amp; Support</a></li>
-            <li><a href="#other-services">Other IT Services</a></li>
+            <li><a href="#it-services">IT Services</a></li>
           </ul>
         </div>
         <div>
@@ -584,13 +666,14 @@
           <ul>
             <li><a href="#about">About</a></li>
             <li><a href="#process">Approach</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#contact">Contact Us</a></li>
           </ul>
         </div>
         <div>
           <h3>Connect</h3>
           <ul>
-            <li><a href="mailto:contact@somtftechnology.com">contact@somtftechnology.com</a></li>
+            <li><a href="mailto:contact@somtftechnology.com?subject=Inquiry%20-%20SOMTF%20Technology">contact@somtftechnology.com</a></li>
+            <li><a href="https://www.somtftechnology.com">www.somtftechnology.com</a></li>
           </ul>
         </div>
       </div>
@@ -600,5 +683,86 @@
       <p>&copy; 2026 SOMTF Technology Private Limited. All rights reserved.</p>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var contactEmail = "contact@somtftechnology.com";
+      var form = document.getElementById("contact-form");
+      var statusBox = document.getElementById("form-status");
+      var fallbackLink = document.getElementById("mailto-fallback");
+      var copyBtn = document.getElementById("copy-email-btn");
+      var navToggle = document.getElementById("nav-toggle");
+
+      if (form) {
+        form.addEventListener("submit", function (event) {
+          if (!form.checkValidity()) {
+            return;
+          }
+          event.preventDefault();
+
+          var name = form.elements.Name.value.trim();
+          var email = form.elements.Email.value.trim();
+          var company = form.elements.Company.value.trim();
+          var phone = form.elements.Phone.value.trim();
+          var service = form.elements.Service.value;
+          var message = form.elements.Message.value.trim();
+
+          var subject = "Website Inquiry: " + service + " - " + name;
+          var lines = [
+            "Hello SOMTF Technology Team,",
+            "",
+            message,
+            "",
+            "--- Contact Details ---",
+            "Name: " + name,
+            "Email: " + email
+          ];
+          if (company) lines.push("Company: " + company);
+          if (phone) lines.push("Phone: " + phone);
+          lines.push("Service: " + service);
+
+          var mailtoUrl =
+            "mailto:" +
+            contactEmail +
+            "?subject=" +
+            encodeURIComponent(subject) +
+            "&body=" +
+            encodeURIComponent(lines.join("\n"));
+
+          if (fallbackLink) fallbackLink.setAttribute("href", mailtoUrl);
+          if (statusBox) statusBox.hidden = false;
+
+          window.location.href = mailtoUrl;
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          var emailToCopy = copyBtn.getAttribute("data-email") || contactEmail;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(emailToCopy).then(function () {
+              copyBtn.textContent = "Copied!";
+              copyBtn.classList.add("is-copied");
+              setTimeout(function () {
+                copyBtn.textContent = "Copy";
+                copyBtn.classList.remove("is-copied");
+              }, 2000);
+            });
+          } else {
+            window.location.href = "mailto:" + emailToCopy;
+          }
+        });
+      }
+
+      if (navToggle) {
+        var navLinks = document.querySelectorAll(".site-nav a");
+        navLinks.forEach(function (link) {
+          link.addEventListener("click", function () {
+            navToggle.checked = false;
+          });
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
