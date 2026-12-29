@@ -17,7 +17,11 @@ python -m http.server 8000
 
 Then open `http://localhost:8000`.
 
+## Live Domain
+
+Connected to: **https://www.somtftechnology.com**
+
 ## Notes
 
-- All contact links and the inquiry form point to `contact@somtftechnology.com`.
-- Because this is a pure HTML/CSS static site, submitting the contact form opens the visitor's default email client (`mailto:`). You can connect a form backend (such as Formspree, Netlify Forms, or your own server endpoint) later by updating the `<form action="...">` attribute.
+- All email links (`contact@somtftechnology.com`) and the Contact Us form open the visitor's default email client with pre-filled subject and message fields.
+- To connect a server-side form backend (such as Formspree, Netlify Forms, or your own API endpoint) later, update the `<form action="...">` attribute and remove the `mailto:` submit handler in `index.html`.
