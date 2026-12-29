@@ -6,22 +6,15 @@ A simple, responsive landing page built with **pure HTML and CSS** (no framework
 
 - `index.html` — Semantic HTML5 landing page featuring company branding, navigation, service divisions (A, B, and C), engagement process, FAQ accordion, contact form, and footer.
 - `styles.css` — Responsive CSS stylesheet with modern B2B styling, grid layouts, sticky header, pure CSS mobile menu, and dark/light section rhythm.
+- `api/contact.js` — Zero-dependency Vercel Serverless Function that validates inquiries, stores them in Supabase (`public.contact_submissions`), and sends email notifications via Resend.
 
-## How to Preview
-
-Double-click `index.html` to open it directly in any web browser, or serve the folder locally:
-
-```bash
-python -m http.server 8000
-```
-
-Then open `http://localhost:8000`.
-
-## Live Domain
+## Live Domain & Backend Setup
 
 Connected to: **https://www.somtftechnology.com**
 
-## Notes
-
-- All email links (`contact@somtftechnology.com`) and the Contact Us form open the visitor's default email client with pre-filled subject and message fields.
-- To connect a server-side form backend (such as Formspree, Netlify Forms, or your own API endpoint) later, update the `<form action="...">` attribute and remove the `mailto:` submit handler in `index.html`.
+### Vercel Environment Variables
+- `SUPABASE_URL` — Supabase project URL *(configured)*
+- `SUPABASE_PUBLISHABLE_KEY` — Supabase publishable key with INSERT-only RLS policy *(configured)*
+- `CONTACT_NOTIFY_EMAIL` — `contact@somtftechnology.com` *(configured)*
+- `RESEND_API_KEY` — Add your Resend API key in Vercel Project Settings → Environment Variables to enable automatic email notifications.
+- `RESEND_FROM_EMAIL` — Optional verified sender address (e.g. `SOMTF Website <noreply@somtftechnology.com>`); defaults to `SOMTF Website <onboarding@resend.dev>`.
