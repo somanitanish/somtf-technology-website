@@ -22,7 +22,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet"
   >
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -546,46 +546,49 @@
           <form
             id="contact-form"
             class="contact-form"
-            action="mailto:contact@somtftechnology.com"
+            action="/api/contact"
             method="post"
-            enctype="text/plain"
+            novalidate
           >
             <div class="form-header">
               <h3>Send Us a Message</h3>
               <p>
-                Fill in the form below to compose a pre-filled email to
+                Tell us about your project and our team will respond promptly. Or email
                 <a href="mailto:contact@somtftechnology.com?subject=Inquiry%20-%20SOMTF%20Technology">contact@somtftechnology.com</a>.
               </p>
             </div>
 
+            <!-- Honeypot field for spam bots -->
+            <input type="text" name="_website" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true">
+
             <div class="form-grid-2">
               <div class="form-row">
                 <label for="name">Full Name <span class="req" aria-hidden="true">*</span></label>
-                <input id="name" name="Name" type="text" autocomplete="name" placeholder="Jane Doe" required>
+                <input id="name" name="name" type="text" autocomplete="name" maxlength="200" placeholder="Jane Doe" required>
               </div>
 
               <div class="form-row">
                 <label for="email">Work Email <span class="req" aria-hidden="true">*</span></label>
-                <input id="email" name="Email" type="email" autocomplete="email" placeholder="you@company.com" required>
+                <input id="email" name="email" type="email" autocomplete="email" maxlength="320" placeholder="you@company.com" required>
               </div>
             </div>
 
             <div class="form-grid-2">
               <div class="form-row">
                 <label for="company">Company <span class="opt">(optional)</span></label>
-                <input id="company" name="Company" type="text" autocomplete="organization" placeholder="Your organization">
+                <input id="company" name="company" type="text" autocomplete="organization" maxlength="200" placeholder="Your organization">
               </div>
 
               <div class="form-row">
                 <label for="phone">Phone <span class="opt">(optional)</span></label>
-                <input id="phone" name="Phone" type="tel" autocomplete="tel" placeholder="+91 XXXXX XXXXX">
+                <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="50" placeholder="+91 XXXXX XXXXX">
               </div>
             </div>
 
             <div class="form-row">
               <label for="service">Service Category <span class="req" aria-hidden="true">*</span></label>
               <div class="select-wrap">
-                <select id="service" name="Service" required>
+                <select id="service" name="service" required>
                   <option value="" disabled selected>Select a service...</option>
                   <optgroup label="A. Software Development &amp; Engineering">
                     <option value="Software Development & Engineering">Software Development &amp; Engineering</option>
@@ -612,30 +615,26 @@
               <label for="message">Project Details <span class="req" aria-hidden="true">*</span></label>
               <textarea
                 id="message"
-                name="Message"
+                name="message"
                 rows="4"
+                maxlength="5000"
                 placeholder="Share a brief summary of your requirement, scope, or timeline..."
                 required
               ></textarea>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-block btn-send">
+            <button type="submit" id="submit-btn" class="btn btn-primary btn-block btn-send">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="22" y1="2" x2="11" y2="13"></line>
                 <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
               </svg>
-              Send Message
+              <span class="btn-label">Send Message</span>
             </button>
 
-            <div id="form-status" class="form-status" role="status" aria-live="polite" hidden>
-              <p>
-                Your email draft has been prepared. If your mail app did not open automatically,
-                <a id="mailto-fallback" href="mailto:contact@somtftechnology.com">click here to send it to contact@somtftechnology.com</a>.
-              </p>
-            </div>
+            <div id="form-status" class="form-status" role="status" aria-live="polite" hidden></div>
 
             <p class="form-note">
-              Sends via your default mail app to
+              Your inquiry is stored securely and forwarded to
               <a href="mailto:contact@somtftechnology.com?subject=Inquiry%20-%20SOMTF%20Technology">contact@somtftechnology.com</a>.
             </p>
           </form>
@@ -688,51 +687,89 @@
     (function () {
       var contactEmail = "contact@somtftechnology.com";
       var form = document.getElementById("contact-form");
+      var submitBtn = document.getElementById("submit-btn");
+      var btnLabel = submitBtn ? submitBtn.querySelector(".btn-label") : null;
       var statusBox = document.getElementById("form-status");
-      var fallbackLink = document.getElementById("mailto-fallback");
       var copyBtn = document.getElementById("copy-email-btn");
       var navToggle = document.getElementById("nav-toggle");
 
+      function showStatus(type, text, includeMailLink) {
+        if (!statusBox) return;
+        statusBox.className = "form-status " + (type === "error" ? "is-error" : "is-success");
+        statusBox.textContent = "";
+
+        var p = document.createElement("p");
+        p.textContent = text;
+
+        if (includeMailLink) {
+          p.appendChild(document.createTextNode(" "));
+          var link = document.createElement("a");
+          link.href = "mailto:" + contactEmail + "?subject=Inquiry%20-%20SOMTF%20Technology";
+          link.textContent = contactEmail;
+          p.appendChild(link);
+          p.appendChild(document.createTextNode("."));
+        }
+
+        statusBox.appendChild(p);
+        statusBox.hidden = false;
+      }
+
       if (form) {
-        form.addEventListener("submit", function (event) {
-          if (!form.checkValidity()) {
-            return;
-          }
+        form.addEventListener("submit", async function (event) {
           event.preventDefault();
 
-          var name = form.elements.Name.value.trim();
-          var email = form.elements.Email.value.trim();
-          var company = form.elements.Company.value.trim();
-          var phone = form.elements.Phone.value.trim();
-          var service = form.elements.Service.value;
-          var message = form.elements.Message.value.trim();
+          if (!form.reportValidity()) {
+            return;
+          }
 
-          var subject = "Website Inquiry: " + service + " - " + name;
-          var lines = [
-            "Hello SOMTF Technology Team,",
-            "",
-            message,
-            "",
-            "--- Contact Details ---",
-            "Name: " + name,
-            "Email: " + email
-          ];
-          if (company) lines.push("Company: " + company);
-          if (phone) lines.push("Phone: " + phone);
-          lines.push("Service: " + service);
+          var payload = {
+            name: form.elements.name.value.trim(),
+            email: form.elements.email.value.trim(),
+            company: form.elements.company.value.trim(),
+            phone: form.elements.phone.value.trim(),
+            service: form.elements.service.value,
+            message: form.elements.message.value.trim(),
+            _website: form.elements._website ? form.elements._website.value : ""
+          };
 
-          var mailtoUrl =
-            "mailto:" +
-            contactEmail +
-            "?subject=" +
-            encodeURIComponent(subject) +
-            "&body=" +
-            encodeURIComponent(lines.join("\n"));
+          if (submitBtn) submitBtn.disabled = true;
+          if (btnLabel) btnLabel.textContent = "Sending...";
+          if (statusBox) statusBox.hidden = true;
 
-          if (fallbackLink) fallbackLink.setAttribute("href", mailtoUrl);
-          if (statusBox) statusBox.hidden = false;
+          try {
+            var response = await fetch("/api/contact", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+            });
 
-          window.location.href = mailtoUrl;
+            var result = {};
+            try {
+              result = await response.json();
+            } catch (e) {}
+
+            if (!response.ok || !result.ok) {
+              throw new Error(
+                result.error || "Something went wrong while sending your message. Please email"
+              );
+            }
+
+            form.reset();
+            showStatus(
+              "success",
+              "Thank you for submitting the form. Our team will contact you shortly.",
+              false
+            );
+          } catch (err) {
+            var msg =
+              err && err.message
+                ? err.message
+                : "Could not submit the form right now. Please email";
+            showStatus("error", msg, msg.indexOf(contactEmail) === -1);
+          } finally {
+            if (submitBtn) submitBtn.disabled = false;
+            if (btnLabel) btnLabel.textContent = "Send Message";
+          }
         });
       }
 
