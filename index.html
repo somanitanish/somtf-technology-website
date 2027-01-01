@@ -90,14 +90,14 @@
 
           <div class="hero-actions">
             <a href="#services" class="btn btn-gradient btn-lg">Explore Our Services</a>
-            <a href="mailto:contact@somtftechnology.com?subject=Inquiry%20-%20SOMTF%20Technology" class="btn btn-outline-light btn-lg">
+            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=contact@somtftechnology.com&amp;su=Inquiry%20-%20SOMTF%20Technology" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-lg">
               Email Our Team
             </a>
           </div>
 
           <p class="hero-contact-line">
             Direct Desk:
-            <a href="mailto:contact@somtftechnology.com?subject=Inquiry%20-%20SOMTF%20Technology">contact@somtftechnology.com</a>
+            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=contact@somtftechnology.com&amp;su=Inquiry%20-%20SOMTF%20Technology" target="_blank" rel="noopener noreferrer">contact@somtftechnology.com</a>
           </p>
         </div>
 
@@ -650,7 +650,7 @@
             <summary>How can we request a proposal or discuss a project requirement?</summary>
             <p>
               Send your requirements to
-              <a href="mailto:contact@somtftechnology.com?subject=Project%20Inquiry%20-%20SOMTF%20Technology">contact@somtftechnology.com</a>
+              <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=contact@somtftechnology.com&amp;su=Project%20Inquiry%20-%20SOMTF%20Technology" target="_blank" rel="noopener noreferrer">contact@somtftechnology.com</a>
               or use the <a href="#contact">inquiry form below</a>. Please include the service
               category and a brief summary of your timeline or goals.
             </p>
@@ -676,7 +676,7 @@
                 <h3>Send Us a Message</h3>
                 <p>
                   Tell us about your requirement and our team will respond promptly. Or email
-                  <a href="mailto:contact@somtftechnology.com?subject=Inquiry%20-%20SOMTF%20Technology">contact@somtftechnology.com</a>.
+                  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=contact@somtftechnology.com&amp;su=Inquiry%20-%20SOMTF%20Technology" target="_blank" rel="noopener noreferrer">contact@somtftechnology.com</a>.
                 </p>
               </div>
 
@@ -758,7 +758,7 @@
 
               <p class="form-note">
                 Your inquiry is stored securely and forwarded to
-                <a href="mailto:contact@somtftechnology.com?subject=Inquiry%20-%20SOMTF%20Technology">contact@somtftechnology.com</a>.
+                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=contact@somtftechnology.com&amp;su=Inquiry%20-%20SOMTF%20Technology" target="_blank" rel="noopener noreferrer">contact@somtftechnology.com</a>.
               </p>
             </form>
           </div>
@@ -838,7 +838,9 @@
         if (includeMailLink) {
           p.appendChild(document.createTextNode(" "));
           var link = document.createElement("a");
-          link.href = "mailto:" + contactEmail + "?subject=Inquiry%20-%20SOMTF%20Technology";
+          link.href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(contactEmail) + "&su=" + encodeURIComponent("Inquiry - SOMTF Technology");
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
           link.textContent = contactEmail;
           p.appendChild(link);
           p.appendChild(document.createTextNode("."));
@@ -920,7 +922,7 @@
               }, 2000);
             });
           } else {
-            window.location.href = "mailto:" + emailToCopy;
+            window.open("https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(emailToCopy) + "&su=" + encodeURIComponent("Inquiry - SOMTF Technology"), "_blank", "noopener,noreferrer");
           }
         });
       }
