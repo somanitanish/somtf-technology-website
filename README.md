@@ -4,8 +4,10 @@ A simple, responsive landing page built with **pure HTML and CSS** (no framework
 
 ## Files
 
-- `index.html` — Semantic HTML5 landing page featuring company branding, navigation, service divisions (A, B, and C), engagement process, FAQ accordion, contact form, and footer.
-- `styles.css` — Responsive CSS stylesheet with modern B2B styling, grid layouts, sticky header, pure CSS mobile menu, and dark/light section rhythm.
+- `index.html` — Semantic HTML5 landing page featuring SOMTF brand logos, tagline, service divisions (A–D including Industrial and Financial Consultancy), client logo showcase, engagement process, FAQ accordion, contact form, and footer.
+- `styles.css` — Responsive CSS stylesheet built around the SOMTF logo palette (`#011c5e` navy, `#0030cb` royal blue, `#018bee` azure, `#04dbe0` cyan).
+- `assets/` — Brand logo (`somtf-logo.png`), ribbon icon (`somtf-icon.png`), and official client logos in `assets/clients/`.
+- `favicon.png`, `favicon-32.png`, `apple-touch-icon.png` — Favicons generated from the SOMTF ribbon icon.
 - `api/contact.js` — Zero-dependency Vercel Serverless Function that validates inquiries, stores them in Supabase (`public.contact_submissions`), and sends email notifications via Resend.
 
 ## Live Domain & Backend Setup
